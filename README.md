@@ -423,15 +423,6 @@ Estas pruebas cubren reglas de preparación; no sustituyen la validación integr
 
 Los documentos de preparación conservan referencias a etapas iniciales y a un corte exploratorio de 2021–2023. Para el alcance predictivo de la entrega final deben utilizarse los periodos descritos en este README y en las guías de ejecución y del tablero.
 
-## Equipo
-
-- Alejandro Garcia Cortes.
-- Luis Alberto Ortiz Quiroga.
-- Esteban Salazar Orozco.
-- Juan Esteban Barrios Tovar.
-
-Universidad EAFIT — Proyecto Integrador 1 — Grupo 11.
-
 
 ## Aplicación desplegada
 
@@ -442,3 +433,15 @@ La aplicación permite consultar los resultados del proyecto sin instalar el ent
 El tablero presenta una evaluación retrospectiva diaria de septiembre a diciembre de 2024 y patrones históricos de enero de 2021 a agosto de 2025. No corresponde a pronósticos actuales.
 
 El procesamiento y entrenamiento se ejecutan por separado. La aplicación desplegada utiliza los resultados agregados exportados desde el flujo de datos.
+
+
+## Equipo
+
+- Alejandro Garcia Cortes.
+- Luis Alberto Ortiz Quiroga.
+- Esteban Salazar Orozco.
+- Juan Esteban Barrios Tovar.
+
+Universidad EAFIT — Proyecto Integrador 1 — Grupo 11.
+
+
