@@ -431,3 +431,14 @@ Los documentos de preparación conservan referencias a etapas iniciales y a un c
 - Juan Esteban Barrios Tovar.
 
 Universidad EAFIT — Proyecto Integrador 1 — Grupo 11.
+
+
+## Aplicación desplegada
+
+[**Abrir el tablero en Vercel**](https://pronostico-accidentes-entrega-final.vercel.app?_vercel_share=LpxlCurzXhtqNEKDWjpVrIlmIYShNbGv)
+
+La aplicación permite consultar los resultados del proyecto sin instalar el entorno local.
+
+El tablero presenta una evaluación retrospectiva diaria de septiembre a diciembre de 2024 y patrones históricos de enero de 2021 a agosto de 2025. No corresponde a pronósticos actuales.
+
+El procesamiento y entrenamiento se ejecutan por separado. La aplicación desplegada utiliza los resultados agregados exportados desde el flujo de datos.
