@@ -1150,6 +1150,218 @@ a {
   white-space: nowrap;
 }
 
+.comparison-chart-content {
+  padding: 8px 19px 18px;
+}
+
+.comparison-chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 4px 0 18px;
+  color: #687078;
+  font-size: 13px;
+}
+
+.comparison-chart-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.comparison-chart-legend-dot,
+.comparison-chart-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.comparison-chart-legend-dot {
+  width: 12px;
+  height: 12px;
+}
+
+.comparison-chart-legend-dot--forecast,
+.comparison-chart-point--forecast .comparison-chart-dot {
+  background: var(--green);
+}
+
+.comparison-chart-legend-dot--observed,
+.comparison-chart-point--observed .comparison-chart-dot {
+  background: #d97706;
+}
+
+.comparison-chart-legend-line {
+  width: 19px;
+  height: 3px;
+  border-radius: 4px;
+  background: #c7d0cd;
+}
+
+.comparison-chart-scroll {
+  overflow-x: auto;
+}
+
+.comparison-chart-graph {
+  position: relative;
+  min-width: 600px;
+}
+
+.comparison-chart-grid {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 53px;
+  pointer-events: none;
+}
+
+.comparison-chart-gridline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid #edf0ee;
+}
+
+.comparison-chart-rows {
+  position: relative;
+  z-index: 1;
+}
+
+.comparison-chart-row {
+  display: grid;
+  height: 50px;
+  grid-template-columns: minmax(150px, 185px) minmax(0, 1fr) 78px;
+  align-items: center;
+  border-bottom: 1px solid #e8ece9;
+}
+
+.comparison-chart-name {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  padding: 0 10px 0 12px;
+  color: #354039;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.comparison-chart-name .commune-number {
+  flex: 0 0 auto;
+}
+
+.comparison-chart-plot {
+  position: relative;
+  height: 100%;
+}
+
+.comparison-chart-connector {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  min-width: 2px;
+  border-radius: 4px;
+  background: #c7d0cd;
+  transform: translateY(-50%);
+}
+
+.comparison-chart-point {
+  position: absolute;
+  top: 50%;
+  display: block;
+  width: 0;
+  height: 0;
+  transform: translate(-50%, -50%);
+}
+
+.comparison-chart-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+}
+
+.comparison-chart-value {
+  position: absolute;
+  left: 0;
+  color: #687078;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.comparison-chart-value--above {
+  bottom: 10px;
+  color: var(--green-dark);
+}
+
+.comparison-chart-value--below {
+  top: 10px;
+  color: #8a4b08;
+}
+
+.comparison-chart-mae {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding-left: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.comparison-chart-mae small {
+  color: #7c8780;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.comparison-chart-mae strong {
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.comparison-chart-axis {
+  display: grid;
+  grid-template-columns: minmax(150px, 185px) minmax(0, 1fr) 78px;
+  padding-top: 6px;
+}
+
+.comparison-chart-axis-scale {
+  min-width: 0;
+}
+
+.comparison-chart-ticks {
+  display: grid;
+  color: #7c8780;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison-chart-ticks span:first-child {
+  justify-self: start;
+}
+
+.comparison-chart-ticks span:last-child {
+  justify-self: end;
+}
+
+.comparison-chart-ticks span:not(:first-child, :last-child) {
+  justify-self: center;
+}
+
+.comparison-chart-axis-label {
+  display: block;
+  margin-top: 5px;
+  color: #687078;
+  font-size: 13px;
+  text-align: center;
+}
+
 .export-status {
   padding: 9px 19px 0;
   margin: 0;
@@ -1205,6 +1417,11 @@ a {
 .data-table thead th:first-child,
 .data-table tbody th:first-child {
   padding-left: 19px;
+}
+
+.table-card .data-table thead th:first-child,
+.table-card .data-table tbody th:first-child {
+  padding-left: 28px;
 }
 
 .data-table thead th:last-child,

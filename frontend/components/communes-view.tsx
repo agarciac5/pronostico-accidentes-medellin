@@ -60,6 +60,9 @@ export function CommunesView({ rows, periodLabel }: CommunesViewProps) {
   const visibleRows = sortedRows.slice(currentPage * pageSize, (currentPage + 1) * pageSize)
   const firstVisible = sortedRows.length ? currentPage * pageSize + 1 : 0
   const lastVisible = Math.min((currentPage + 1) * pageSize, sortedRows.length)
+  const maxChartValue = Math.max(0, ...visibleRows.flatMap((row) => [row.forecast, row.observed]))
+  const chartAxisMax = Math.max(2, Math.ceil(maxChartValue / 2) * 2)
+  const chartTicks = Array.from({ length: chartAxisMax / 2 + 1 }, (_, index) => index * 2)
 
   function toggleSort(nextKey: SortKey) {
     if (sortKey === nextKey) {
@@ -117,18 +120,12 @@ export function CommunesView({ rows, periodLabel }: CommunesViewProps) {
         Consulta predicciones diarias retrospectivas y observados reales. MAE calculado en toda la validación sep–dic 2024.
       </DataNotice>
 
-      <section className="surface-card table-card" aria-labelledby="commune-table-title">
-        <div className="surface-card-header table-card-header">
+      <section className="surface-card comparison-card" aria-labelledby="comparison-chart-title">
+        <div className="surface-card-header">
           <PanelHeading
-            title="¿Cuántos accidentes se estiman en cada comuna?"
-            titleId="commune-table-title"
-            description={`${periodLabel} · estimación de accidentes con víctimas`}
-            action={
-              <button className="secondary-button" type="button" onClick={exportCsv}>
-                <Download size={16} aria-hidden="true" />
-                <span>Exportar CSV</span>
-              </button>
-            }
+            title={`Comparación pronóstico vs. observado por comuna (${periodLabel})`}
+            titleId="comparison-chart-title"
+            description="Estimación de accidentes con víctimas y Error Absoluto Medio (MAE)"
           />
         </div>
 
@@ -177,6 +174,108 @@ export function CommunesView({ rows, periodLabel }: CommunesViewProps) {
               <span>Limpiar filtros</span>
             </button>
           </div>
+        </div>
+
+        <div className="comparison-chart-content">
+          <div className="comparison-chart-legend" aria-label="Leyenda del gráfico">
+            <span><i className="comparison-chart-legend-dot comparison-chart-legend-dot--forecast" aria-hidden="true" />Pronóstico</span>
+            <span><i className="comparison-chart-legend-dot comparison-chart-legend-dot--observed" aria-hidden="true" />Observado</span>
+            <span><i className="comparison-chart-legend-line" aria-hidden="true" />Brecha / MAE</span>
+          </div>
+
+          {visibleRows.length ? (
+            <div className="comparison-chart-scroll">
+              <div className="comparison-chart-graph">
+                <div className="comparison-chart-grid" aria-hidden="true">
+                  {chartTicks.map((tick) => (
+                    <span
+                      className="comparison-chart-gridline"
+                      key={tick}
+                      style={{ left: `${(tick / chartAxisMax) * 100}%` }}
+                    />
+                  ))}
+                </div>
+                <div className="comparison-chart-rows" role="list" aria-label="Pronóstico, observado y MAE por comuna">
+                  {visibleRows.map((row) => {
+                    const forecastPosition = (row.forecast / chartAxisMax) * 100
+                    const observedPosition = (row.observed / chartAxisMax) * 100
+                    const connectorLeft = Math.min(forecastPosition, observedPosition)
+                    const connectorWidth = Math.abs(forecastPosition - observedPosition)
+
+                    return (
+                      <div className="comparison-chart-row" key={row.id} role="listitem">
+                        <div className="comparison-chart-name">
+                          <span className="commune-number">{String(row.id).padStart(2, "0")}</span>
+                          <span>{row.name}</span>
+                        </div>
+                        <div className="comparison-chart-plot">
+                          <span
+                            className="comparison-chart-connector"
+                            aria-hidden="true"
+                            style={{ left: `${connectorLeft}%`, width: `${connectorWidth}%` }}
+                          />
+                          <span
+                            className="comparison-chart-point comparison-chart-point--forecast"
+                            role="img"
+                            aria-label={`Pronóstico: ${formatDecimal(row.forecast)}`}
+                            style={{ left: `${forecastPosition}%` }}
+                          >
+                            <span className="comparison-chart-value comparison-chart-value--above">{formatDecimal(row.forecast)}</span>
+                            <span className="comparison-chart-dot" aria-hidden="true" />
+                          </span>
+                          <span
+                            className="comparison-chart-point comparison-chart-point--observed"
+                            role="img"
+                            aria-label={`Observado: ${formatCount(row.observed)}`}
+                            style={{ left: `${observedPosition}%` }}
+                          >
+                            <span className="comparison-chart-value comparison-chart-value--below">{formatCount(row.observed)}</span>
+                            <span className="comparison-chart-dot" aria-hidden="true" />
+                          </span>
+                        </div>
+                        <span className="comparison-chart-mae">
+                          <small>MAE</small>
+                          <strong>{formatDecimal(row.mae)}</strong>
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+                <div className="comparison-chart-axis">
+                  <span aria-hidden="true" />
+                  <div className="comparison-chart-axis-scale">
+                    <div className="comparison-chart-ticks" style={{ gridTemplateColumns: `repeat(${chartTicks.length}, minmax(0, 1fr))` }}>
+                      {chartTicks.map((tick) => <span key={tick}>{formatCount(tick)}</span>)}
+                    </div>
+                    <span className="comparison-chart-axis-label">Accidentes con víctimas</span>
+                  </div>
+                  <span aria-hidden="true" />
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="table-empty-state">
+              <span className="empty-state-icon"><Search size={20} aria-hidden="true" /></span>
+              <h3>No encontramos comunas</h3>
+              <p>Prueba otro nombre o cambia el nivel de intensidad seleccionado.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="surface-card table-card" aria-labelledby="commune-table-title">
+        <div className="surface-card-header table-card-header">
+          <PanelHeading
+            title="¿Cuántos accidentes se estiman en cada comuna?"
+            titleId="commune-table-title"
+            description={`${periodLabel} · estimación de accidentes con víctimas`}
+            action={
+              <button className="secondary-button" type="button" onClick={exportCsv}>
+                <Download size={16} aria-hidden="true" />
+                <span>Exportar CSV</span>
+              </button>
+            }
+          />
         </div>
 
         {exportMessage ? <p className="export-status" role="status">{exportMessage}</p> : null}

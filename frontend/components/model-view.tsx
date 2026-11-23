@@ -78,7 +78,7 @@ export function ModelView({ rows, scale, selectedCommuneName, selectedModel, onM
           <span className="model-summary-icon model-summary-icon--blue"><Check size={20} strokeWidth={2.4} aria-hidden="true" /></span>
           <div>
             <span>Menor MAE · {scaleLabels[scale].toLowerCase()}</span>
-            <strong>{formatDecimal(bestMae, 3)} <small>accidentes</small></strong>
+            <strong>{formatDecimal(bestMae)} <small>accidentes</small></strong>
             <small>{bestModel?.name ?? "Modelo"}</small>
           </div>
         </article>
@@ -86,7 +86,7 @@ export function ModelView({ rows, scale, selectedCommuneName, selectedModel, onM
           <span className="model-summary-icon model-summary-icon--orange"><Info size={20} strokeWidth={2.4} aria-hidden="true" /></span>
           <div>
             <span>Menor RMSE · {scaleLabels[scale].toLowerCase()}</span>
-            <strong>{formatDecimal(bestRmse, 3)} <small>accidentes</small></strong>
+            <strong>{formatDecimal(bestRmse)} <small>accidentes</small></strong>
             <small>{bestRmseModel?.name}</small>
           </div>
         </article>
@@ -136,10 +136,10 @@ export function ModelView({ rows, scale, selectedCommuneName, selectedModel, onM
 
                     return [
                       <td className={score.mae === bestScaleMae ? "score-cell score-cell--best" : "score-cell"} key={`${model.name}-${modelScale}-mae`}>
-                        {formatDecimal(score.mae, 3)}
+                        {formatDecimal(score.mae)}
                       </td>,
                       <td className={score.rmse === bestScaleRmse ? "score-cell score-cell--best" : "score-cell"} key={`${model.name}-${modelScale}-rmse`}>
-                        {formatDecimal(score.rmse, 3)}
+                        {formatDecimal(score.rmse)}
                       </td>,
                     ]
                   })}
@@ -174,7 +174,7 @@ export function ModelView({ rows, scale, selectedCommuneName, selectedModel, onM
                     margin={{ top: 2, right: 10, bottom: 0, left: 0 }}
                   >
                     <CartesianGrid horizontal={false} stroke="#e8ece9" strokeDasharray="4 4" />
-                    <XAxis type="number" axisLine={false} tickLine={false} tickMargin={8} />
+                    <XAxis type="number" axisLine={false} tickLine={false} tickMargin={8} tickFormatter={(value: number) => formatDecimal(value)} />
                     <YAxis
                       dataKey="name"
                       type="category"
@@ -184,7 +184,7 @@ export function ModelView({ rows, scale, selectedCommuneName, selectedModel, onM
                       width={116}
                       interval={0}
                     />
-                    <ChartTooltip content={<ChartTooltipContent />} />
+                    <ChartTooltip content={<ChartTooltipContent formatter={(value) => typeof value === "number" ? formatDecimal(value) : value} />} />
                     <Bar dataKey="mae" fill="var(--color-mae)" radius={[0, 4, 4, 0]} maxBarSize={17} />
                   </BarChart>
                 </ChartContainer>
